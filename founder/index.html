@@ -135,7 +135,7 @@ a{color:inherit}
 
 <main id="film">
   <div class="stage" id="stage">
-    <video id="vid" muted playsinline preload="auto" aria-label="A continuous ride in a glass lift through Janani's working life: a lobby with her black SUV, a tech office, her gifting studio, a stage where she speaks, an AI lab, a podcast studio and a rooftop over Chennai at dusk"></video>
+    <video id="vid" muted playsinline preload="auto" poster="frames/f001.jpg" aria-label="A continuous ride in a glass lift through Janani's working life: a lobby with her black SUV, a tech office, her gifting studio, a stage where she speaks, an AI lab, a podcast studio and a rooftop over Chennai at dusk"></video>
     <div class="topfade"></div>
     <div class="shade" id="shade"></div>
     <div class="grain" id="grain"></div>
@@ -257,7 +257,7 @@ a{color:inherit}
     var reader=r.body.getReader(),got=0,chunks=[];function pump(){return reader.read().then(function(x){if(x.done)return new Blob(chunks,{type:"video/mp4"});chunks.push(x.value);got+=x.value.length;setPct(Math.round(got/total*100));return pump();});}return pump();
   }).then(function(b){vid.src=URL.createObjectURL(b);}).catch(function(){vid.src=SRC;});
   vid.addEventListener("loadedmetadata",function(){D=vid.duration||D;setPct(100);setTimeout(done,250);});
-  setTimeout(done,12000);
+  setTimeout(done,20000);
 
   function layout(){W=innerWidth;H=stage.clientHeight||innerHeight;}
   var target=0,cur=0;

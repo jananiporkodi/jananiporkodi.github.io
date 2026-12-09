@@ -132,7 +132,7 @@ a{color:inherit}
 <div id="warp" aria-hidden="true">Pulling into the office…</div>
 <main id="film">
   <div class="stage" id="stage">
-    <video id="vid" muted playsinline preload="auto" aria-label="One continuous drive: Janani's black Nissan Magnite leaves her Chennai home, crosses the city, goes through a tunnel into the Swiss Alps, stops in a European square where she stands in a green saree, drives through golden fields to the sea at sunset, and returns to Chennai at night"></video>
+    <video id="vid" muted playsinline preload="auto" poster="frames/f001.jpg" aria-label="One continuous drive: Janani's black Nissan Magnite leaves her Chennai home, crosses the city, goes through a tunnel into the Swiss Alps, stops in a European square where she stands in a green saree, drives through golden fields to the sea at sunset, and returns to Chennai at night"></video>
     <div class="topfade"></div>
     <div class="shade" id="shade"></div>
     <div class="vignette"></div>
@@ -212,7 +212,7 @@ a{color:inherit}
     return pump();
   }).then(function(b){vid.src=URL.createObjectURL(b);}).catch(function(){vid.src=SRC;});
   vid.addEventListener("loadedmetadata",function(){D=vid.duration||D;setPct(100);setTimeout(done,250);});
-  setTimeout(done,12000);
+  setTimeout(done,20000);
 
   function layout(){
     W=innerWidth;H=stage.clientHeight||innerHeight;
