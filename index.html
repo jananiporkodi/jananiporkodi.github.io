@@ -67,7 +67,7 @@ a{color:inherit}
 .mail{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:21;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(244,238,220,.5);padding:10px 14px;background:rgba(10,24,15,.25);backdrop-filter:blur(6px)}
 .mail:focus-visible,.cta:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 
-.dests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(860px,92vw)}
+.dests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(720px,92vw)}
 .dest{display:flex;flex-direction:column;gap:2px;border:1.5px solid rgba(244,238,220,.45);border-radius:999px 999px 14px 14px;padding:34px 12px 16px;text-decoration:none;background:rgba(10,24,15,.45);backdrop-filter:blur(6px);opacity:.75}
 .dest b{font-size:clamp(15px,1.6vw,20px);text-transform:uppercase}
 .dest small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
@@ -78,7 +78,7 @@ a{color:inherit}
 .sign.go{pointer-events:auto;cursor:pointer;text-decoration:none;color:#F4F7F0;background:#C9A24A;color:#14201A}
 #warp{position:fixed;inset:0;z-index:60;background:#0E1A13;color:var(--cream);display:grid;place-items:center;font-size:12px;letter-spacing:.32em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .7s}
 #warp.on{opacity:1;pointer-events:auto}
-@media (max-width:700px){.dests{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.dests{grid-template-columns:1fr}}
 .mail{cursor:pointer;color:var(--cream);font-family:inherit}
 .menu{position:fixed;z-index:30;top:calc(max(14px,env(safe-area-inset-top,0px)) + 46px);right:max(14px,env(safe-area-inset-right,0px));width:min(300px,calc(100vw - 28px));background:#F4EEDC;color:#14201A;border-radius:12px;padding:8px;box-shadow:0 24px 48px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
 .menu[hidden]{display:none!important}
@@ -125,7 +125,7 @@ a{color:inherit}
 <div id="loader" role="status" aria-live="polite"><div class="lw">Janani Porkodi</div><div class="bar"><i id="lbar"></i></div><div class="lp" id="lpct">STARTING THE ENGINE · 0%</div></div>
 <div id="wordmark" aria-hidden="true">Janani Porkodi</div>
 <button class="mail" id="menuBtn" aria-expanded="false" aria-controls="menu">Where to? ▾</button>
-<nav class="menu" id="menu" hidden aria-label="Destinations"><a class="go" href="founder/"><b>The Founder</b><span>Open now →</span></a><a class="go" href="travel/"><b>Travel</b><span>Open now →</span></a><div><b>Six Yards</b><span>Soon</span></div><div><b>The Builder</b><span>Soon</span></div><a href="mailto:jananiporkodi@gmail.com"><b>Say hi</b><span>jananiporkodi@gmail.com</span></a></nav>
+<nav class="menu" id="menu" hidden aria-label="Destinations"><a class="go" href="founder/"><b>The Founder</b><span>Open now →</span></a><a class="go" href="travel/"><b>Travel</b><span>Open now →</span></a><div><b>The Builder</b><span>Soon</span></div><a href="mailto:jananiporkodi@gmail.com"><b>Say hi</b><span>jananiporkodi@gmail.com</span></a></nav>
 <a class="stickyexit go" id="stickyexit" href="founder/">Exit 1 · Enter The Founder →</a>
 <div class="hud" aria-hidden="true"><span class="lbl" id="hlbl">Home, Chennai</span><span class="road"><i id="hcar"></i></span></div>
 
@@ -150,8 +150,7 @@ a{color:inherit}
     <!-- road signs: data-a = time the sign appears; they rush past and off screen -->
     <a class="t exitcard go" href="founder/" data-a="28.6" data-b="36.6"><div class="k">Exit 1 · open now</div><b>The Founder</b><p>14 years in tech, Mystique Gifts, LinkedIn and my AI lab.</p><span class="enter">Take this exit →</span></a>
     <a class="sign go" href="travel/" data-a="31.2" data-side="l" style="pointer-events:auto;text-decoration:none"><span class="ar">↗</span><div class="k">Exit 2 · Open now</div><b>Travel</b><p>The places, the people and the stories. Take this exit →</p></a>
-    <div class="sign" data-a="32.8" data-side="r"><span class="ar">↗</span><div class="k">Exit 3 · Coming soon</div><b>Six Yards</b><p>Sarees, and the personality they bring out.</p></div>
-    <div class="sign" data-a="34.4" data-side="l"><span class="ar">↗</span><div class="k">Exit 4 · Coming soon</div><b>The Builder</b><p>Websites like this one, for your brand.</p></div>
+    <div class="sign" data-a="33.4" data-side="r"><span class="ar">↗</span><div class="k">Exit 3 · Coming soon</div><b>The Builder</b><p>Websites like this one, and AI tools like Hookline.</p></div>
 
 
     <div class="t head" data-a="37.6" data-b="41.4" style="top:13vh;font-size:clamp(26px,4.4vw,70px);font-family:var(--serif);font-weight:400;text-transform:none;font-style:italic;line-height:1.08">"Just travel. The money will come back.<br>Time won't."</div>
@@ -160,8 +159,7 @@ a{color:inherit}
       <div class="dests">
         <a class="dest live go" href="founder/"><small>Exit 1 · open now</small><b>The Founder</b><span>Mystique · LinkedIn · AI</span><span class="enter">Enter →</span></a>
         <a class="dest live go" href="travel/"><small>Exit 2 · open now</small><b>Travel</b><span>Window seat</span><span class="enter">Enter →</span></a>
-        <div class="dest"><small>Exit 3 · soon</small><b>Six Yards</b></div>
-        <div class="dest"><small>Exit 4 · soon</small><b>The Builder</b></div>
+        <div class="dest"><small>Exit 3 · soon</small><b>The Builder</b><span>Websites · Hookline</span></div>
       </div>
       <div class="em"><a href="mailto:jananiporkodi@gmail.com">jananiporkodi@gmail.com</a> · <a href="https://www.instagram.com/travelwithporkodi/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@jananiporkodi" target="_blank" rel="noopener">YouTube</a></div>
     </div>
@@ -172,12 +170,11 @@ a{color:inherit}
   <div class="in">
     <div class="k">The road so far</div>
     <h2 id="epi-h">One Janani.<br>Many roads.</h2>
-    <p>Every part of my story is its own world, and the same black car drives you between them. The Founder is open now. The rest are on their way, and each one is something I can build for your brand.</p>
+    <p>Every part of my story is its own world, and the same black car drives you between them. The Founder and Travel are open now. The Builder is on its way, and each one is something I can build for your brand.</p>
     <div class="unis">
       <div class="uni"><small>You are here</small><b>The Road</b></div>
       <a class="uni now go" href="founder/" style="text-decoration:none"><small>Open now →</small><b>The Founder</b></a>
       <a class="uni now go" href="travel/" style="text-decoration:none"><small>Open now →</small><b>Travel</b></a>
-      <div class="uni"><small>Landing soon</small><b>Six Yards</b></div>
       <div class="uni"><small>Landing soon</small><b>The Builder</b></div>
     </div>
     </div>
