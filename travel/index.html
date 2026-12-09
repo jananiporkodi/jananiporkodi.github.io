@@ -35,10 +35,31 @@ a{color:inherit}
 .t .list{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2}
 .hint{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:12px;letter-spacing:.34em;text-transform:uppercase}
 
-.pols{position:absolute;right:max(4vw,16px);bottom:9vh;display:flex;gap:clamp(8px,1.2vw,16px);align-items:flex-end;pointer-events:none}
-.pol{background:#FBF8EF;padding:7px 7px 28px;width:clamp(96px,13vw,190px);box-shadow:0 18px 36px -14px rgba(0,0,0,.7);position:relative;opacity:0;will-change:transform,opacity}
+.pols{position:absolute;right:max(4vw,16px);bottom:8vh;display:flex;align-items:flex-end;pointer-events:none}
+.pol{appearance:none;border:0;font:inherit;cursor:zoom-in;background:#FBF8EF;padding:7px 7px 28px;width:clamp(92px,11.5vw,178px);box-shadow:0 18px 36px -14px rgba(0,0,0,.7);position:relative;opacity:0;will-change:transform,opacity;pointer-events:none;transition:box-shadow .2s}
+.pol+.pol{margin-left:clamp(-34px,-2.4vw,-14px)}
+.pol.on{pointer-events:auto}
+.pol:hover{z-index:5;box-shadow:0 24px 44px -12px rgba(0,0,0,.85)}
+.pol:focus-visible{outline:3px solid var(--brass);outline-offset:3px;z-index:5}
+.pol.extra{display:none}
 .pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .pol span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:var(--hand);font-size:clamp(14px,1.5vw,20px);color:var(--ink)}
+.pol .more{position:absolute;right:-8px;top:-8px;left:auto;bottom:auto;background:var(--brass);color:var(--ink);font-family:var(--display);font-weight:800;font-size:12px;padding:4px 8px;border-radius:20px}
+.tap{position:absolute;right:max(4vw,16px);bottom:calc(8vh - 26px);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:opacity .3s;z-index:10}
+
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,14,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+.lb[hidden]{display:none}
+.lb .track{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}
+.lb .track.drag{cursor:grabbing}
+.lb img{max-width:min(92vw,1100px);max-height:78vh;object-fit:contain;display:block;box-shadow:0 30px 60px -20px #000;user-select:none;-webkit-user-drag:none;will-change:transform}
+.lb .cap{padding:12px 16px 22px;text-align:center;font-family:var(--hand);font-size:24px}
+.lb .cnt{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.24em;opacity:.7;margin-left:10px}
+.lb button{appearance:none;border:1px solid rgba(244,238,220,.5);background:rgba(10,24,15,.5);color:var(--cream);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;position:absolute;z-index:2}
+.lb button:focus-visible{outline:3px solid var(--brass)}
+.lb .x{top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
+.lb .pv{left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.lb .nx{right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+@media (max-width:700px){.lb .pv,.lb .nx{top:auto;bottom:70px;transform:none}}
 
 .epi{position:relative;z-index:2;background:var(--paper);color:var(--ink);padding-block:clamp(56px,9vw,100px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .epi .in{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
@@ -56,7 +77,8 @@ a{color:inherit}
   .t{max-width:none;right:max(5vw,20px);top:13vh}
   .shade{background:linear-gradient(rgba(6,16,10,.65),rgba(6,16,10,.2) 50%,rgba(6,16,10,.45))}
   .pols{left:max(4vw,14px);right:max(4vw,14px);justify-content:center}
-  .pol{width:28vw}
+  .pol{width:27vw}.pol+.pol{margin-left:-11vw}
+  .tap{left:0;right:0;text-align:center}
   .route{display:none}
 }
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
@@ -73,10 +95,10 @@ a{color:inherit}
     <div class="scene" data-r="0"><img src="img/w2.jpg" alt="Plane window over a sea of clouds at sunrise, the wing below"></div>
     <div class="scene" data-r="1"><img src="img/w3.jpg" alt="Plane window view over Singapore's Marina Bay and garden domes"></div>
     <div class="scene" data-r="2"><img src="img/w5.jpg" alt="Plane window view over Sri Lanka's tea hills and palm coast"></div>
-    <div class="scene" data-r="3"><img src="img/w2.jpg" alt="Plane window over a sea of clouds, on the long haul to the United States"></div>
-    <div class="scene" data-r="4"><img src="img/bg-swiss.jpg" alt="Wooden chalets on green hills in Grindelwald, Switzerland, with pink flowers on a balcony rail" style="object-position:50% 40%"></div>
-    <div class="scene" data-r="5"><img src="img/bg-rome.jpg" alt="The Colosseum in Rome under a blue sky" style="object-position:50% 45%"></div>
-    <div class="scene" data-r="6"><img src="img/w6.jpg" alt="Plane window view over the snowy Alps and a winding road"></div>
+    <div class="scene" data-r="3"><img src="img/w-usa.jpg" alt="Plane window view over the United States"></div>
+    <div class="scene" data-r="4"><img src="img/w6.jpg" alt="Plane window view over the snowy Swiss Alps and a winding road"></div>
+    <div class="scene" data-r="5"><img src="img/w-italy.jpg" alt="Plane window view over Italy"></div>
+    <div class="scene" data-r="6"><img src="img/w-europe.jpg" alt="Plane window view over Europe"></div>
     <div class="shade"></div>
     <div class="grain" id="grain"></div>
 
@@ -90,27 +112,20 @@ a{color:inherit}
     <div class="t" data-s="6"><div class="k">Italy</div><h2>Rome to<br>Venice.</h2><p>Magnificence in ruins, and a city that feels like a secret at night.</p></div>
     <div class="t" data-s="7"><div class="k">The rest of Europe</div><h2>Here,<br>I took the wheel.</h2><p>France · Germany · Austria · Czech Republic · Hungary · Slovakia · Poland · Serbia</p></div>
 
-    <div class="pols" data-s="2"><div class="pol"><img src="img/p-sg-033.jpg" alt="Janani by the Marina Bay waterfront"><span>Marina Bay</span></div><div class="pol"><img src="img/p-sg-045.jpg" alt="Janani in a saree by a giant Christmas tree"><span>saree, again</span></div><div class="pol"><img src="img/p-sg-042.jpg" alt="Janani looking at the Singapore skyline"><span>that view</span></div></div>
-    <div class="pols" data-s="3"><div class="pol"><img src="img/p-srilanka.jpg" alt="Friends raising glasses on the Sri Lanka girls' trip"><span>cheers!</span></div></div>
-    <div class="pols" data-s="5"><div class="pol"><img src="img/p-ch-lauterbrunnen-me.jpg" alt="Janani in a red checked shirt sitting on a stone wall in Lauterbrunnen" style="object-position:85% 50%"><span>Lauterbrunnen</span></div><div class="pol"><img src="img/p-ch-falls.jpg" alt="Staubbach Falls pouring down a cliff above green meadows"><span>the falls</span></div></div>
-    <div class="pols" data-s="6"><div class="pol"><img src="img/p-it-colosseum.jpg" alt="The Colosseum in Rome"><span>Rome</span></div><div class="pol"><img src="img/p-venice.jpg" alt="Janani by a monument in Venice"><span>Venice</span></div></div>
-    <div class="pols" data-s="7"><div class="pol"><img src="img/p-drive.jpg" alt="Janani at the wheel on a European road"><span>at the wheel</span></div><div class="pol"><img src="img/p-alps.jpg" alt="Janani and a friend dancing on a snowy Alpine viewpoint"><span>into 2026</span></div><div class="pol"><img src="img/p-snow.jpg" alt="Janani in a winter coat in the snow"><span>snowscape</span></div></div>
+    <div class="pols" data-s="2"><button class="pol" type="button"><img src="img/p-sg-033.jpg" alt="Janani by the Marina Bay waterfront"><span>Marina Bay</span></button><button class="pol" type="button"><img src="img/p-sg-045.jpg" alt="Janani in a saree by a giant Christmas tree"><span>saree, again</span></button><button class="pol" type="button"><img src="img/p-sg-042.jpg" alt="Janani looking at the Singapore skyline"><span>that view</span></button></div>
+    <div class="pols" data-s="3"><button class="pol" type="button"><img src="img/p-srilanka.jpg" alt="Friends raising glasses on the Sri Lanka girls' trip"><span>cheers!</span></button></div>
+    <div class="pols" data-s="5"><button class="pol" type="button"><img src="img/p-ch-lauterbrunnen-me.jpg" alt="Janani in a red checked shirt on a stone wall in Lauterbrunnen" style="object-position:85% 50%"><span>Lauterbrunnen</span></button><button class="pol" type="button"><img src="img/p-ch-village.jpg" alt="Lauterbrunnen village under the waterfall cliffs, a Swiss flag on a chalet"><span>the village</span></button><button class="pol" type="button"><img src="img/p-ch-falls.jpg" alt="Staubbach Falls pouring down a cliff above green meadows"><span>the falls</span></button><button class="pol" type="button"><img src="img/p-ch-grindelwald.jpg" alt="Chalets on green hills in Grindelwald, pink flowers on a balcony rail"><span>Grindelwald</span></button><button class="pol" type="button"><img src="img/p-ch-cows.jpg" alt="Brown and white cows grazing in a meadow of wildflowers"><span>locals</span></button></div>
+    <div class="pols" data-s="6"><button class="pol" type="button"><img src="img/p-it-colosseum-me.jpg" alt="Janani looking out over the Colosseum arena" style="object-position:20% 50%"><span>Colosseum</span></button><button class="pol" type="button"><img src="img/p-it-colosseum.jpg" alt="The Colosseum in Rome under a blue sky"><span>Rome</span></button><button class="pol" type="button"><img src="img/p-it-arena.jpg" alt="Inside the Colosseum, the arena floor and tiers"><span>inside</span></button><button class="pol" type="button"><img src="img/p-it-arch.jpg" alt="The Arch of Constantine beside the Palatine Hill"><span>the arch</span></button><button class="pol" type="button"><img src="img/p-venice.jpg" alt="Janani by a monument in Venice"><span>Venice</span></button></div>
+    <div class="pols" data-s="7"><button class="pol" type="button"><img src="img/p-drive.jpg" alt="Janani at the wheel on a European road"><span>at the wheel</span></button><button class="pol" type="button"><img src="img/p-alps.jpg" alt="Janani and a friend dancing on a snowy Alpine viewpoint"><span>into 2026</span></button><button class="pol" type="button"><img src="img/p-snow.jpg" alt="Janani in a winter coat in the snow"><span>snowscape</span></button><button class="pol" type="button"><img src="img/p-fr-paris-me.jpg" alt="Janani on a bridge with the Eiffel Tower behind her" style="object-position:50% 85%"><span>Paris</span></button><button class="pol" type="button"><img src="img/p-prague.jpg" alt="Janani overlooking Prague rooftops"><span>Prague</span></button><button class="pol" type="button"><img src="img/p-vienna.jpg" alt="Janani on a train in Vienna"><span>Vienna</span></button><button class="pol" type="button"><img src="img/p-budapest.jpg" alt="Budapest's Chain Bridge at night"><span>Budapest</span></button><button class="pol" type="button"><img src="img/p-berlin.jpg" alt="Janani in a red saree in Berlin"><span>Berlin</span></button><button class="pol" type="button"><img src="img/p-austria.jpg" alt="Austria collage with Janani and a friend"><span>Austria</span></button></div>
+    <div class="tap" id="tap">Tap a photo to open</div>
   </div>
 </main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photos"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button><div class="track" id="lbt"><img id="lbi" alt=""></div><div class="cap"><span id="lbc"></span><span class="cnt" id="lbn"></span></div></div>
 
 <section class="epi" aria-labelledby="epi-h">
   <div class="in">
-    <div class="k">Then, city by city</div>
+    <div class="k">Still counting</div>
     <h2 id="epi-h">"Just travel. The money will come back. Time won't."</h2>
-    <div class="wall">
-      <figure><img src="img/p-fr-paris-me.jpg" alt="Janani on a bridge with the Eiffel Tower behind her" style="object-position:50% 80%"><figcaption>Paris</figcaption></figure>
-      <figure><img src="img/p-vienna.jpg" alt="Janani on a train, Vienna looks good on me"><figcaption>Vienna</figcaption></figure>
-      <figure><img src="img/p-prague.jpg" alt="Janani overlooking Prague rooftops"><figcaption>Prague</figcaption></figure>
-      <figure><img src="img/p-venice.jpg" alt="Janani by a monument in Venice"><figcaption>Venice</figcaption></figure>
-      <figure><img src="img/p-austria.jpg" alt="Austria collage with Janani and a friend"><figcaption>Austria</figcaption></figure>
-      <figure><img src="img/p-budapest.jpg" alt="Budapest's Chain Bridge at night"><figcaption>Budapest</figcaption></figure>
-      <figure><img src="img/p-berlin.jpg" alt="Janani in a red saree in Berlin"><figcaption>Berlin</figcaption></figure>
-    </div>
     <div class="btns">
       <a class="b" href="../#hub">← Back to the road</a>
       <a class="b alt" href="https://www.youtube.com/@jananiporkodi" target="_blank" rel="noopener">Travel Tales</a>
@@ -125,7 +140,10 @@ a{color:inherit}
   var film=document.getElementById("film"),stage=document.getElementById("stage");
   var scenes=[].slice.call(document.querySelectorAll(".scene")),N=scenes.length;
   var texts=[].slice.call(document.querySelectorAll(".t")),pols=[].slice.call(document.querySelectorAll(".pols"));
-  var route=[].slice.call(document.querySelectorAll(".route span")),hint=document.getElementById("hint");
+  var route=[].slice.call(document.querySelectorAll(".route span")),hint=document.getElementById("hint"),tap=document.getElementById("tap");
+  pols.forEach(function(box){var kids=[].slice.call(box.children);kids.forEach(function(p,k){if(k>4)p.classList.add("extra");});
+    if(kids.length>5){var m=document.createElement("span");m.className="more";m.textContent="+"+(kids.length-5);kids[4].appendChild(m);}
+    kids.forEach(function(p,k){p.addEventListener("click",function(){openLB(kids,k);});});});
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,H=0;
   film.style.height=(N*170+100)+"vh";
   var clamp=function(v,a,b){return v<a?a:v>b?b:v},ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
@@ -136,14 +154,30 @@ a{color:inherit}
       var s=reduce?1:1+.12*clamp(t,0,1.05)+(t<0?-t*.25:0);sc.style.opacity=op;sc.style.transform="scale("+s.toFixed(4)+")";sc.style.zIndex=i+1;sc.style.visibility=op>0?"visible":"hidden";});
     texts.forEach(function(el){var t=g-(+el.dataset.s),i=ease(clamp((t-.05)/.15,0,1)),o=ease(clamp((t-.82)/.15,0,1)),v=i*(1-o);
       if(+el.dataset.s===N-1)v=i;el.style.opacity=v.toFixed(3);el.style.visibility=v>.001?"visible":"hidden";el.style.transform="translateY("+((1-i)*36-o*36).toFixed(1)+"px)";});
-    pols.forEach(function(box){var s=+box.dataset.s;[].forEach.call(box.children,function(p,k){var t=g-s,i=ease(clamp((t-.25-k*.08)/.12,0,1)),o=ease(clamp((t-.86)/.12,0,1)),v=i*(1-(s===N-1?0:o));
-      p.style.opacity=v.toFixed(3);p.style.transform="translateY("+((1-i)*40).toFixed(1)+"px) rotate("+((k%2?3:-3)+(1-i)*6).toFixed(1)+"deg)";});});
+    var anyOn=false;
+    pols.forEach(function(box){var s=+box.dataset.s;[].forEach.call(box.children,function(p,k){if(k>4)return;var t=g-s,i=ease(clamp((t-.18-k*.05)/.1,0,1)),o=ease(clamp((t-.88)/.1,0,1)),v=i*(1-(s===N-1?0:o));
+      p.style.opacity=v.toFixed(3);p.classList.toggle("on",v>.6);if(v>.6)anyOn=true;p.style.transform="translateY("+((1-i)*40).toFixed(1)+"px) rotate("+((k%2?3:-3)+(1-i)*6).toFixed(1)+"deg)";});});
+    tap.style.opacity=anyOn?".85":"0";
     hint.style.opacity=(1-clamp(g/.12,0,1)).toFixed(3);
     var r=+scenes[clamp(Math.floor(g+.2),0,N-1)].dataset.r;route.forEach(function(sp,j){sp.classList.toggle("on",j===r);});
   }
   (function(){var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d"),d=x.createImageData(180,180);
     for(var i=0;i<d.data.length;i+=4){var q=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=q;d.data[i+3]=255;}
     x.putImageData(d,0,0);document.getElementById("grain").style.backgroundImage="url("+c.toDataURL()+")";})();
+
+  /* lightbox: click a polaroid, then swipe / drag / arrow keys through every photo of that stop */
+  var lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbn=document.getElementById("lbn"),lbt=document.getElementById("lbt"),set=[],at=0,lastFocus=null;
+  function show(i){at=(i+set.length)%set.length;var im=set[at].querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=set[at].querySelector("span").firstChild.textContent;lbn.textContent=(at+1)+" / "+set.length;lbi.style.transform="";}
+  function openLB(kids,k){set=kids;lastFocus=document.activeElement;lb.hidden=false;document.body.style.overflow="hidden";show(k);lb.querySelector(".x").focus();}
+  function closeLB(){lb.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+  lb.querySelector(".x").onclick=closeLB;lb.querySelector(".pv").onclick=function(){show(at-1);};lb.querySelector(".nx").onclick=function(){show(at+1);};
+  addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")closeLB();else if(e.key==="ArrowLeft")show(at-1);else if(e.key==="ArrowRight")show(at+1);});
+  var sx=null,dx=0;
+  lbt.addEventListener("pointerdown",function(e){sx=e.clientX;dx=0;lbt.classList.add("drag");lbt.setPointerCapture(e.pointerId);});
+  lbt.addEventListener("pointermove",function(e){if(sx===null)return;dx=e.clientX-sx;lbi.style.transform="translateX("+dx+"px) rotate("+(dx/40)+"deg)";});
+  function end(){if(sx===null)return;lbt.classList.remove("drag");sx=null;if(dx<-60)show(at+1);else if(dx>60)show(at-1);else if(Math.abs(dx)<6&&set.length)show(at);else lbi.style.transform="";}
+  lbt.addEventListener("pointerup",end);lbt.addEventListener("pointercancel",end);
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLB();});
   function loop(){readScroll();cur+=(target-cur)*(reduce?1:.1);if(Math.abs(target-cur)<.0004)cur=target;render(cur);requestAnimationFrame(loop);}
   if("scrollRestoration" in history)history.scrollRestoration="manual";
   window.scrollTo(0,0);readScroll();cur=target;loop();
